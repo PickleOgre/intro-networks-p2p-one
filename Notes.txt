@@ -1,0 +1,8 @@
+TO NATE:
+These are some notes we got from Kredo regarding our last
+project that I think we should keep in mind when we're writing
+this one:
+  - Confusing variables: mixing c strings with std::strings 
+    made our code inefficient and hard to read.
+  - Functional decomposition: We should break 
+    our program down into functions 

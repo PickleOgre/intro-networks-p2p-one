@@ -38,10 +38,9 @@ safeRecv(const int sockd, void* buf, const size_t len);
 int
 main(int argc, char* argv[])
 {
-  
-
+  int s; // Registry Socket Descriptor
   // Lookup IP and connect to server
-  if ((s = lookup_and_connect(host, port)) < 0) {
+  if ((s = lookup_and_connect("localhost", "4444")) < 0) {
     exit(1);
   }
 
@@ -156,12 +155,6 @@ safeRecv(const int sockd, void* buf, const size_t len)
         cerr << "Error during recv" << endl;
         return -1;
       }
-    }
-
-    // only process if we actually got data
-    if (bytes_received > 0) {
-      // Store incoming data in a file
-      output_file.write(buf, bytes_received);
     }
   }
 }

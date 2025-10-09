@@ -2,7 +2,9 @@
  * Class: EECE 446, Introduction to Computer Networking
  * Semester: Fall 2025 */
 
-#include <fstream>
+/* These functions are useful for general network programming. Prioritize using
+ * safeSend() and SafeRecv() over native functions when possible*/
+
 #include <iostream>
 #include <netdb.h>
 #include <stdio.h>
@@ -13,42 +15,8 @@
 #include <sys/types.h>
 #include <unistd.h>
 #include <vector>
-using namespace std;
-using std::ifstream;
-using std::ofstream;
-
-/*
- * Lookup a host IP address and connect to it using service. Arguments match the
- * first two arguments to getaddrinfo(3).
- *
- * Returns a connected socket descriptor or -1 on error. Caller is responsible
- * for closing the returned socket.
- */
-int
-lookup_and_connect(const char* host, const char* service);
-
-// Sends data to the target socket, handling partial sends.
-int
-safeSend(const int sockd, const void* buf, const size_t len);
-
-// Recieves data from the socket, handling partial recieves.
-int
-safeRecv(const int sockd, void* buf, const size_t len);
-
-int
-main(int argc, char* argv[])
-{
-  int s; // Registry Socket Descriptor
-  // Lookup IP and connect to server
-  if ((s = lookup_and_connect("localhost", "4444")) < 0) {
-    exit(1);
-  }
-
-
-  // Close the socket and return
-  close(s);
-  return 0;
-}
+using std::cerr;
+using std::endl;
 
 int
 lookup_and_connect(const char* host, const char* service)

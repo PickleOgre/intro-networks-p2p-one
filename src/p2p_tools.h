@@ -31,7 +31,7 @@ JOIN(uint32_t peerID)
 
   // Construct the message.
   req[0] = 0x00; // char is 1 byte
-  memcpy(req + 1, &peerNetID, sizeof(peerNetID));
+  memcpy(req + 1, &peerNetID, sizeof(peerNetID)); // peerID is 4 bytes
 
   if ((sockd = lookup_and_connect("localhost", "4444")) < 0) {
     cerr << "Failed lookup and connect" << endl;

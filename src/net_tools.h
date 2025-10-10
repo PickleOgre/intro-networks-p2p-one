@@ -96,7 +96,7 @@ safeSend(const int sockd, const void* buf, const size_t len)
       continue;
     } else if (bytes_sent = 0) {
       // Connection closed during send -> break
-      cerr << "Connection closed";
+      cerr << "Connection closed" << endl;
       break;
     } else {
       // Some real error occurred -> return error

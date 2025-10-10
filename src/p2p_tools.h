@@ -18,14 +18,31 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+/*Peers use the JOIN action to notify the registry that they wish to participate
+in the P2P network.  Peers should JOIN the P2P network by sending an appropriate
+JOIN request to the registry before sending any other request.
+Returns 1 on error, 0 on success.*/
 int
-JOIN()
+JOIN(uint32_t peerID)
 {
-  int s; // Registry socket descriptor.
+  int sockd;                          // Registry socket descriptor.
+  uint32_t peerNetID = htonl(peerID); // Convert to network byte order.
+  unsigned char req[5];               // Buffer to hold message.
 
-  if ((s = lookup_and_connect("localhost", "4444")) < 0) {
-    exit(1);
+  // Construct the message.
+  req[0] = 0x00; // char is 1 byte
+  memcpy(req + 1, &peerNetID, sizeof(peerNetID)); // peerID is 4 bytes
+
+  if ((sockd = lookup_and_connect("localhost", "4444")) < 0) {
+    cerr << "Failed lookup and connect" << endl;
+    return 1;
   }
+
+  // Send message, and return success or failure.
+  if (safeSend(sockd, &req, 5) < 0)
+    return 1;
+  else
+    return 0;
 }
 
 #endif

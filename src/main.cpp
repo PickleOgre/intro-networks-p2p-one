@@ -47,7 +47,7 @@ main(int argc, char* argv[])
     // Execute appropriate code for command entered.
     if (cmd == "JOIN"){
       cout << "JOINING REGISTRY" << endl;
-      // sockd = join(host, port, peerID); // Uncomment when join function is ready for use
+      sockd = join(host, port, peerID); 
     } else if (cmd == "PUBLISH") {
       cout << "PUBLISHING TO REGISTRY" << endl;
     } else if (cmd == "SEARCH") {

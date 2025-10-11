@@ -27,11 +27,11 @@ JOIN(uint32_t peerID)
 {
   int sockd;                          // Registry socket descriptor.
   uint32_t peerNetID = htonl(peerID); // Convert to network byte order.
-  unsigned char req[5];               // Buffer to hold message.
+  char req[5];                        // Buffer to hold message.
 
   // Construct the message.
-  req[0] = 0x00; // char is 1 byte
-  memcpy(req + 1, &peerNetID, sizeof(peerNetID)); // peerID is 4 bytes
+  req[0] = 0x00;                                   // char is 1 byte
+  memcpy(&req + 1, &peerNetID, sizeof(peerNetID)); // peerID is 4 bytes
 
   if ((sockd = lookup_and_connect("localhost", "4444")) < 0) {
     cerr << "Failed lookup and connect" << endl;
@@ -39,10 +39,10 @@ JOIN(uint32_t peerID)
   }
 
   // Send message, and return success or failure.
-  if (safeSend(sockd, &req, 5) < 0)
+  if (safeSend(sockd, req, 5) < 0)
     return 1;
-  else
-    return 0;
+
+  return 0;
 }
 
 #endif

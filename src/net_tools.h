@@ -71,10 +71,10 @@ lookup_and_connect(const char* host, const char* service)
 /* Sends data to the target socket, handling partial sends.
  * This function still needs to be tested and verified. */
 int
-safeSend(const int sockd, const void* buf, const size_t len)
+safeSend(const int sockd, const char* buf, const size_t len)
 {
   if (len <= 0) { // Sanity check
-    cerr << "len cannot be negative" << endl;
+    cerr << "len memset(&hintscannot be negative" << endl;
     return -1;
   }
   // Send the request to the server. Keep sending until the full message has
@@ -82,7 +82,7 @@ safeSend(const int sockd, const void* buf, const size_t len)
   ssize_t total_bytes_sent = 0; // Keep track of how much data we have sent in
                                 // total.
 
-  while (total_bytes_sent < len) // Loop until we have sent the full string
+  while (total_bytes_sent < (ssize_t)len) // Loop until we have sent the full string
   {
     ssize_t bytes_sent = 0; // The amount of bytes sent in each loop
     bytes_sent = send(sockd,
@@ -111,13 +111,13 @@ safeSend(const int sockd, const void* buf, const size_t len)
 /* Recieves data from the socket, handling partial recieves.
  * This function still needs to be tested and verified. */
 int
-safeRecv(const int sockd, void* buf, const size_t len)
+safeRecv(const int sockd, char* buf, const size_t len)
 {
   bool socket_open = true;
   while (socket_open == true) {
     ssize_t msg_size = 0; // number of bytes recieved in a single recv() call
     ssize_t bytes_received = 0; // number of bytes recieved since start of chunk
-    while (bytes_received < len) {
+    while (bytes_received < (ssize_t)len) {
       // Recieve up to len bytes of date from server
       // Ask for more if client doesn't get len bytes.
       // Stop early if the server terminates early.
@@ -138,6 +138,7 @@ safeRecv(const int sockd, void* buf, const size_t len)
       }
     }
   }
+  return 0; // Success
 }
 
 #endif

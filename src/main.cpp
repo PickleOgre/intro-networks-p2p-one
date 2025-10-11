@@ -56,7 +56,7 @@ main(int argc, char* argv[])
       cout << "PUBLISHING TO REGISTRY" << endl;
     } else if (cmd == "SEARCH") {
       cout << "SEARCHING REGISTRY" << endl;
-    } else if (cmd == "PUBLISH") {
+    } else if (cmd == "EXIT") {
       cout << "EXITING PROGRAM" << endl;
       running = false;
     }

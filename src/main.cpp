@@ -31,7 +31,7 @@ main(int argc, char* argv[])
   const char *host = argv[1];
   const char *port = argv[2];
   uint32_t peerID = stoul(argv[3]);
-  int sockd;
+  int sockd = 0;
 
   // Declare program control variables.
   bool running = true;

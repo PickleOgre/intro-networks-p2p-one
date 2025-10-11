@@ -71,7 +71,7 @@ lookup_and_connect(const char* host, const char* service)
 /* Sends data to the target socket, handling partial sends.
  * This function still needs to be tested and verified. */
 int
-safeSend(const int sockd, const char* buf, const size_t len)
+safeSend(const int sockd, const char* buf, const ssize_t len)
 {
   if (len <= 0) { // Sanity check
     cerr << "len cannot be negative" << endl;
@@ -82,7 +82,7 @@ safeSend(const int sockd, const char* buf, const size_t len)
   ssize_t total_bytes_sent = 0; // Keep track of how much data we have sent in
                                 // total.
 
-  while (total_bytes_sent < (ssize_t)len) // Loop until we have sent the full string
+  while (total_bytes_sent < len) // Loop until we have sent the full string
   {
     ssize_t bytes_sent = 0; // The amount of bytes sent in each loop
     bytes_sent = send(sockd,
@@ -109,38 +109,41 @@ safeSend(const int sockd, const char* buf, const size_t len)
   return total_bytes_sent;
 }
 
-
 /* Recieves data from the socket, handling partial recieves.
  * This function still needs to be tested and verified. */
 int
-safeRecv(const int sockd, char* buf, const size_t len)
+safeRecv(const int sockd, char* buf, const ssize_t len)
 {
-  bool socket_open = true;
-  while (socket_open == true) {
-    ssize_t msg_size = 0; // number of bytes recieved in a single recv() call
-    ssize_t bytes_received = 0; // number of bytes recieved since start of chunk
-    while (bytes_received < (ssize_t)len) {
-      // Recieve up to len bytes of date from server
-      // Ask for more if client doesn't get len bytes.
-      // Stop early if the server terminates early.
-      msg_size = recv(sockd, buf + bytes_received, len - bytes_received, 0);
-      if (msg_size > 0) {
-        // Keep track of building the chunk.
-        bytes_received += msg_size;
-      } else if (msg_size == 0) {
-        // Orderly shutdown - server has closed the socket.
-        // Exit inner loop, and let socket_open = false so the outer loop
-        // completes and exits.
-        socket_open = false;
-        break;
-      } else {
-        // Error occurred
-        cerr << "Error during recv" << endl;
-        return -1;
-      }
+  if (len <= 0) {
+    cerr << "safeRecv: invalid length" << endl;
+    return -1;
+  }
+
+  ssize_t total_bytes_received = 0; // number of bytes recieved since start
+  while (total_bytes_received < len) {
+    ssize_t bytes_received = 0; // number of bytes recieved in one recv()
+    // Recieve up to len bytes of data from server
+    // Ask for more if client doesn't get len bytes.
+    // Stop early if the server terminates early.
+    bytes_received =
+      recv(sockd, buf + total_bytes_received, len - total_bytes_received, 0);
+    if (bytes_received > 0) {
+      // Keep track of building the chunk.
+      total_bytes_received += bytes_received;
+    } else if (bytes_received == 0) {
+      // Orderly shutdown - server has closed the socket.
+      // Exit inner loop, and let socket_open = false so the outer loop
+      // completes and exits.
+      break;
+    } else if (errno == EINTR || errno == EAGAIN || errno == EWOULDBLOCK) {
+        continue; // Safe to retry
+    } else {
+      // Error occurred
+      cerr << "Error during recv" << endl;
+      return bytes_received;
     }
   }
-  return 0; // Success
+  return total_bytes_received; // Success
 }
 
 #endif

@@ -27,10 +27,11 @@ main(int argc, char* argv[])
     exit(1);
   }
 
-  // Declare variables from command line arguments.
+  // Declare network info variables
   const char *host = argv[1];
   const char *port = argv[2];
   uint32_t peerID = stoul(argv[3]);
+  int sockd;
 
   // Declare program control variables.
   bool running = true;
@@ -46,6 +47,7 @@ main(int argc, char* argv[])
     // Execute appropriate code for command entered.
     if (cmd == "JOIN"){
       cout << "JOINING REGISTRY" << endl;
+      // sockd = join(host, port, peerID); // Uncomment when join function is ready for use
     } else if (cmd == "PUBLISH") {
       cout << "PUBLISHING TO REGISTRY" << endl;
     } else if (cmd == "SEARCH") {

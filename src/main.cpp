@@ -55,6 +55,7 @@ main(int argc, char* argv[])
       cout << "SEARCHING REGISTRY" << endl;
     } else if (cmd == "EXIT") {
       cout << "EXITING PROGRAM" << endl;
+      close(sockd);
       running = false;
     } else {
       cout << "Commands: JOIN, PUBLISH, SEARCH, EXIT" << endl;

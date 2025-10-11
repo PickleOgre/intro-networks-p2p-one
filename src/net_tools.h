@@ -74,7 +74,7 @@ int
 safeSend(const int sockd, const char* buf, const size_t len)
 {
   if (len <= 0) { // Sanity check
-    cerr << "len memset(&hintscannot be negative" << endl;
+    cerr << "len cannot be negative" << endl;
     return -1;
   }
   // Send the request to the server. Keep sending until the full message has
@@ -94,14 +94,16 @@ safeSend(const int sockd, const char* buf, const size_t len)
       // Interrupted by signal or socket temporarily unavailable -> safe to
       // retry immediately
       continue;
-    } else if (bytes_sent = 0) {
+    } else if (bytes_sent == 0) {
       // Connection closed during send -> break
       cerr << "Connection closed" << endl;
       break;
-    } else {
+    } else if (bytes_sent < 0) {
       // Some real error occurred -> return error
       cerr << "Error during send" << endl;
       return -1;
+    } else {
+      total_bytes_sent += bytes_sent;
     }
   }
   return total_bytes_sent;

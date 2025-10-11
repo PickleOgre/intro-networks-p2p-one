@@ -48,6 +48,7 @@ main(int argc, char* argv[])
     if (cmd == "JOIN"){
       cout << "JOINING REGISTRY" << endl;
       sockd = join(host, port, peerID); 
+      cout << "Socket: " << sockd << endl;
     } else if (cmd == "PUBLISH") {
       cout << "PUBLISHING TO REGISTRY" << endl;
     } else if (cmd == "SEARCH") {

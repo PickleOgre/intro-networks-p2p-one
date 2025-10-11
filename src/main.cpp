@@ -43,12 +43,6 @@ main(int argc, char* argv[])
     cout << "Enter a Command: ";
     cin >> cmd;
 
-    // Make sure command is acceptable. If not, restart loop.
-    if (cmd != "JOIN" && cmd != "PUBLISH" && cmd != "SEARCH" && cmd != "EXIT") {
-      cout << "Commands: JOIN, PUBLISH, SEARCH, EXIT" << endl;
-      continue;
-    } 
-
     // Execute appropriate code for command entered.
     if (cmd == "JOIN"){
       cout << "JOINING REGISTRY" << endl;
@@ -59,6 +53,9 @@ main(int argc, char* argv[])
     } else if (cmd == "EXIT") {
       cout << "EXITING PROGRAM" << endl;
       running = false;
+    } else {
+      cout << "Commands: JOIN, PUBLISH, SEARCH, EXIT" << endl;
+      continue;
     }
   }
 }

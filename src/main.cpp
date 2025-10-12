@@ -41,20 +41,27 @@ main(int argc, char* argv[])
   while (running)
   {
     // Read in command from user
-    cout << "Enter a Command: ";
+    cout << "Enter a command: ";
     cin >> cmd;
 
     // Execute appropriate code for command entered.
     if (cmd == "JOIN"){
-      cout << "JOINING REGISTRY" << endl;
       sockd = join(host, port, peerID); 
-      cout << "Socket: " << sockd << endl;
+      if (sockd < 0) {
+        cerr << "JOIN failed" << endl;
+      }
     } else if (cmd == "PUBLISH") {
-      cout << "PUBLISHING TO REGISTRY" << endl;
+      if (publish(sockd) < 0) {
+        cerr << "PUBLISH failed" << endl;
+      }
     } else if (cmd == "SEARCH") {
-      cout << "SEARCHING REGISTRY" << endl;
+      cout << "Enter a file name: ";
+      string filename;
+      cin >> filename;
+      if (search(sockd, filename) < 0) {
+        cerr << "SEARCH failed" << endl;
+      }
     } else if (cmd == "EXIT") {
-      cout << "EXITING PROGRAM" << endl;
       close(sockd);
       running = false;
     } else {

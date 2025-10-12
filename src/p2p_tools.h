@@ -137,19 +137,15 @@ int search(int sockd, const string &filename)
     return -1;
   }
 
-  // parse peer id.
-  uint32_t peerID = (((uint8_t)response[0]) << 24) |
-                    (((uint8_t)response[1]) << 16) |
-                    (((uint8_t)response[2]) << 8) |
-                    ((uint8_t)response[3]);
-  // parse ip.
-  uint32_t ipAddr = (((uint8_t)response[4]) << 24) |
-                    (((uint8_t)response[5]) << 16) |
-                    (((uint8_t)response[6]) << 8) |
-                    ((uint8_t)response[7]);
-  // parse port
-  uint16_t port = (((uint8_t)response[8]) << 8) |
-                  ((uint8_t)response[9]);
+  // parse response
+  uint32_t peerID, ipAddr;
+  uint16_t port;
+  memcpy(&peerID, response, 4);
+  memcpy(&ipAddr, response + 4, 4);
+  memcpy(&port, response + 8, 2);
+  peerID = ntohl(peerID);
+  ipAddr = ntohl(ipAddr);
+  port = ntohs(port);
 
   if (peerID == 0 && ipAddr == 0 && port == 0)
   {

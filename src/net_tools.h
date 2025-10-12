@@ -8,6 +8,7 @@
 /* These functions are useful for general network programming. Prioritize using
  * safeSend() and SafeRecv() over native functions when possible*/
 
+#include <errno.h>
 #include <iostream>
 #include <netdb.h>
 #include <stdio.h>
@@ -16,7 +17,6 @@
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <unistd.h>
-#include <errno.h>
 using std::cerr;
 using std::endl;
 
@@ -69,8 +69,7 @@ lookup_and_connect(const char* host, const char* service)
   return s;
 }
 
-/* Sends data to the target socket, handling partial sends.
- * This function still needs to be tested and verified. */
+/* Sends data to the target socket, handling partial sends. */
 int
 safeSend(const int sockd, const char* buf, const ssize_t len)
 {
@@ -110,8 +109,7 @@ safeSend(const int sockd, const char* buf, const ssize_t len)
   return total_bytes_sent;
 }
 
-/* Recieves data from the socket, handling partial recieves.
- * This function still needs to be tested and verified. */
+/* Recieves data from the socket, handling partial recieves. */
 int
 safeRecv(const int sockd, char* buf, const ssize_t len)
 {
@@ -137,7 +135,7 @@ safeRecv(const int sockd, char* buf, const ssize_t len)
       // completes and exits.
       break;
     } else if (errno == EINTR || errno == EAGAIN || errno == EWOULDBLOCK) {
-        continue; // Safe to retry
+      continue; // Safe to retry
     } else {
       // Error occurred
       cerr << "Error during recv" << endl;

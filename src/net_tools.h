@@ -128,7 +128,7 @@ safeRecv(const int sockd, char* buf, const ssize_t len)
     bytes_received =
       recv(sockd, buf + total_bytes_received, len - total_bytes_received, 0);
     if (bytes_received > 0) {
-      // Keep track of building the chunk.
+      // Keep track of building the message.
       total_bytes_received += bytes_received;
     } else if (bytes_received == 0) {
       // Orderly shutdown - server has closed the socket.

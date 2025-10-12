@@ -52,7 +52,11 @@ main(int argc, char* argv[])
     } else if (cmd == "PUBLISH") {
       cout << "PUBLISHING TO REGISTRY" << endl;
     } else if (cmd == "SEARCH") {
-      cout << "SEARCHING REGISTRY" << endl;
+      cout << "Enter a file name: ";
+      string fileName;
+      cin >> fileName;
+      cout << search(sockd, fileName.c_str()) << endl;
+        
     } else if (cmd == "EXIT") {
       cout << "EXITING PROGRAM" << endl;
       close(sockd);
